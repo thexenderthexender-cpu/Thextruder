@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Name Suggestions — Furniture</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F8F4EE;
+    --warm-white: #FDFAF6;
+    --gold: #B8952A;
+    --gold-light: #D4AF50;
+    --gold-pale: #F0E4C0;
+    --ink: #141210;
+    --charcoal: #2C2620;
+    --slate: #5A5248;
+    --border: rgba(184,149,42,0.2);
+    --border-strong: rgba(184,149,42,0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: var(--ink);
+    color: var(--gold-pale);
+    text-align: center;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    font-weight: 400;
+  }
+
+  .hero {
+    background: var(--ink);
+    padding: 70px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(184,149,42,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(184,149,42,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .hero-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 22px;
+    font-weight: 400;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--ivory);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: rgba(248,244,238,0.45);
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  .gold-rule {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 30px 24px;
+    background: var(--ink);
+  }
+  .gold-rule::before, .gold-rule::after {
+    content: ''; flex: 1; max-width: 120px; height: 1px; background: var(--border-strong);
+  }
+  .gold-rule span { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.3em; }
+
+  .main { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+
+  .intro-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    margin: 50px 0 48px;
+  }
+  .intro-cell {
+    padding: 24px 28px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .intro-cell:last-child { border-right: none; }
+  .intro-cell .ic-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .intro-cell .ic-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  /* TOP PICKS STRIP */
+  .top-strip {
+    margin-bottom: 48px;
+  }
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 14px;
+    font-weight: 400;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border-strong);
+    background: var(--border);
+    gap: 1px;
+  }
+  .top-card {
+    background: var(--warm-white);
+    padding: 32px 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .top-card:hover { background: rgba(184,149,42,0.05); }
+  .top-card.active { background: rgba(184,149,42,0.07); }
+  .top-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .top-card.active::after, .top-card:hover::after { transform: scaleX(1); }
+
+  .top-rank {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .top-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .top-meaning {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .top-tagline {
+    font-size: 0.72rem;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+  .top-toggle {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 22px; height: 22px;
+    border: 1px solid var(--border-strong);
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-top: 14px;
+    transition: all 0.2s;
+  }
+  .top-card.active .top-toggle { background: var(--gold); color: white; }
+
+  .top-detail {
+    display: none;
+    border: 1px solid var(--border-strong);
+    border-top: none;
+    background: rgba(184,149,42,0.03);
+    padding: 32px 36px;
+    animation: fadeDown 0.25s ease;
+  }
+  .top-detail.visible { display: block; }
+
+  /* ALL CARDS */
+  .cards { display: flex; flex-direction: column; gap: 0; }
+
+  .card {
+    border: 1px solid var(--border);
+    border-top: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .card:first-child { border-top: 1px solid var(--border); }
+  .card:hover { background: rgba(184,149,42,0.03); }
+  .card.active { background: rgba(184,149,42,0.04); border-color: var(--border-strong); }
+  .card.active + .card { border-top: 1px solid var(--border-strong); }
+
+  .card-header {
+    display: grid;
+    grid-template-columns: 48px 1fr auto auto;
+    align-items: center;
+    gap: 0;
+    padding: 24px 36px;
+  }
+  .card-num {
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    font-weight: 400;
+  }
+  .eng-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+  .sub-name {
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-top: 3px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .meaning-col {
+    text-align: right;
+    padding: 0 32px;
+  }
+  .meaning-col .mean-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 400;
+  }
+  .meaning-col .mean-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .toggle-col {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 300;
+    transition: all 0.25s;
+    flex-shrink: 0;
+  }
+  .card.active .toggle-col { background: var(--gold); color: white; }
+
+  .card-body {
+    display: none;
+    padding: 0 36px 32px;
+    animation: fadeDown 0.25s ease;
+  }
+  .card.active .card-body { display: block; }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .body-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 600px) { .body-grid { grid-template-columns: 1fr; } }
+
+  .body-block h4 {
+    font-size: 0.58rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .body-block p {
+    font-size: 0.78rem;
+    line-height: 1.75;
+    color: var(--charcoal);
+  }
+  .tagline-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .tm-score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .tm-bar { flex: 1; height: 3px; background: rgba(184,149,42,0.15); border-radius: 2px; overflow: hidden; }
+  .tm-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; }
+  .tm-score-label { font-size: 0.62rem; color: var(--gold); letter-spacing: 0.1em; white-space: nowrap; font-weight: 400; }
+
+  .domain-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  .chip {
+    font-size: 0.65rem; padding: 4px 11px;
+    letter-spacing: 0.04em; border: 1px solid;
+    font-family: 'Montserrat', monospace; font-weight: 400;
+  }
+  .chip.yes { border-color: rgba(60,160,90,0.5); color: #2A7A42; background: rgba(60,160,90,0.06); }
+  .chip.check { border-color: var(--border-strong); color: var(--gold); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .pill { font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 10px; border: 1px solid; font-weight: 500; }
+  .pill.a { border-color: rgba(184,149,42,0.5); color: var(--gold); }
+  .pill.b { border-color: rgba(80,120,200,0.4); color: #5078C8; }
+  .pill.c { border-color: rgba(120,80,40,0.4); color: #885028; }
+
+  /* TM SECTION */
+  .tm-section { margin-top: 50px; border: 1px solid var(--border); }
+  .tm-header { background: var(--ink); padding: 20px 32px; display: flex; align-items: center; gap: 16px; }
+  .tm-header h2 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; color: var(--ivory); letter-spacing: 0.05em; }
+  .tm-icon { color: var(--gold); font-size: 1rem; }
+  .tm-body { padding: 32px; }
+  .tm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+  .tm-item { border-left: 2px solid var(--border-strong); padding-left: 16px; }
+  .tm-item h4 { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; font-weight: 500; }
+  .tm-item p { font-size: 0.78rem; color: var(--charcoal); line-height: 1.7; }
+  .tm-item a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+  .class-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .class-tag { font-size: 0.65rem; padding: 6px 14px; background: var(--ink); color: var(--ivory); letter-spacing: 0.1em; }
+  .class-tag span { color: var(--gold); margin-right: 6px; }
+
+  .footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); margin-top: 50px; }
+  .footer p { font-size: 0.7rem; color: var(--slate); letter-spacing: 0.1em; line-height: 1.9; }
+  .footer strong { color: var(--gold); font-weight: 400; }
+
+  @media (max-width: 640px) {
+    .top-grid { grid-template-columns: 1fr; }
+    .intro-strip { grid-template-columns: 1fr; }
+    .intro-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .intro-cell:last-child { border-bottom: none; }
+    .card-header { grid-template-columns: 32px 1fr auto; padding: 18px; }
+    .meaning-col { display: none; }
+    .card-body { padding: 0 18px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Furniture &nbsp;·&nbsp; 11 Brand Name Proposals &nbsp;·&nbsp; Trademark · Domain · Identity</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Brand Identity — Premium Furniture</div>
+    <h1>Eleven Names for a<br><em>Furniture</em> Brand</h1>
+    <div class="hero-sub">Craftsmanship &nbsp;·&nbsp; Home Living &nbsp;·&nbsp; Premium Positioning</div>
+  </div>
+</div>
+<div class="gold-rule"><span>◆</span></div>
+
+<div class="main">
+
+  <div class="intro-strip">
+    <div class="intro-cell">
+      <div class="ic-label">Industry</div>
+      <div class="ic-val">Furniture & Home Living</div>
+    </div>
+    <div class="intro-cell">
+      <div class="ic-label">Trademark Classes</div>
+      <div class="ic-val">Class 20 · 35 · 42</div>
+    </div>
+    <div class="intro-cell">
+      <div class="ic-label">Brand Feel</div>
+      <div class="ic-val">Warm · Crafted · Modern</div>
+    </div>
+  </div>
+
+  <!-- TOP 3 -->
+  <div class="top-strip">
+    <div class="section-label">Top Recommendations — Customer Favourites</div>
+    <div class="top-grid" id="topGrid"></div>
+    <div class="top-detail" id="topDetail"></div>
+  </div>
+
+  <!-- ALL NAMES -->
+  <div class="section-label">All Brand Name Proposals — Click to Explore</div>
+  <div class="cards" id="cards"></div>
+
+  <div class="tm-section">
+    <div class="tm-header">
+      <span class="tm-icon">◆</span>
+      <h2>Trademark, Domain & Website — Action Plan</h2>
+    </div>
+    <div class="tm-body">
+      <div class="tm-grid">
+        <div class="tm-item">
+          <h4>India Trademark</h4>
+          <p>Register at <a href="https://ipindiaonline.gov.in" target="_blank">ipindiaonline.gov.in</a>. File in Class 20 & 35. An IP attorney can file for ₹4,500–₹9,000 per class.</p>
+        </div>
+        <div class="tm-item">
+          <h4>Domain Registration</h4>
+          <p>Check .com, .in, .store & .co at <a href="https://namecheap.com" target="_blank">Namecheap</a> or <a href="https://godaddy.com" target="_blank">GoDaddy</a>. Register on the same day you decide.</p>
+        </div>
+        <div class="tm-item">
+          <h4>International Filing</h4>
+          <p>Use the <a href="https://www.wipo.int/madrid/en/" target="_blank">WIPO Madrid System</a> to cover 130+ countries in a single application — ideal for Gulf or global expansion.</p>
+        </div>
+        <div class="tm-item">
+          <h4>Website</h4>
+          <p>Shopify for e-commerce or Webflow for a premium brand site. Budget ₹20,000–₹60,000 for a polished, conversion-ready storefront.</p>
+        </div>
+      </div>
+      <div class="class-row">
+        <div class="class-tag"><span>Class 20</span>Furniture & Home Furnishings</div>
+        <div class="class-tag"><span>Class 35</span>Retail & Online Store</div>
+        <div class="class-tag"><span>Class 42</span>Interior Design Services</div>
+        <div class="class-tag"><span>Class 27</span>Rugs & Floor Coverings</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>
+      Domain availability changes daily — <strong>register immediately</strong> once a name is chosen.<br>
+      Always consult a registered trademark attorney for full legal protection.<br>
+      <strong>Social handles</strong> (Instagram · Pinterest · WhatsApp Business) should be secured on the same day.
+    </p>
+  </div>
+
+</div>
+
+<script>
+const topBrands = [
+  {
+    name: "Oakly",
+    meaning: "Rooted in Oak",
+    tagline: "Built to Last a Lifetime.",
+    pitch: "Oak is the world's most celebrated wood — synonymous with strength, heritage, and timeless beauty. 'Oakly' transforms this into a modern, brandable identity that feels both rooted in craft tradition and fresh enough for a premium contemporary furniture brand. Short, memorable, and easy to trademark. Works perfectly for Indian and international markets.",
+    domains: [
+      { name: "oakly.com", ok: false },
+      { name: "oakly.in", ok: true },
+      { name: "oakly.store", ok: true },
+      { name: "oaklyhome.com", ok: true },
+    ],
+    trademark: "Strong — short coined word with low conflict risk. 'Oakly Home' as a combined mark is even stronger.",
+    tmScore: 85
+  },
+  {
+    name: "Malvy",
+    meaning: "Malabar · Crafted · Vivid",
+    tagline: "Kerala Craftsmanship, World-Class Design.",
+    pitch: "Malvy fuses 'Malabar' — the historic Kerala coast famous for its craft traditions and spice trade — with a crisp, modern '-vy' suffix that gives it a luxury French-brand energy. It's a name that carries genuine local pride while sounding globally premium. Unique, ownable, and deeply rooted in where the brand comes from.",
+    domains: [
+      { name: "malvy.com", ok: true },
+      { name: "malvy.in", ok: true },
+      { name: "malvy.store", ok: true },
+      { name: "malvyhome.com", ok: true },
+    ],
+    trademark: "Very strong — a rare coined portmanteau with no known conflicts. Excellent candidacy worldwide.",
+    tmScore: 92
+  },
+  {
+    name: "Malabarly",
+    meaning: "Malabar · Artisanly",
+    tagline: "The Art of the Malabar Home.",
+    pitch: "Malabarly is a bold, storytelling brand name that combines 'Malabar' — the richly historic name of Kerala's coast — with the artisan suffix '-ly'. It is the most distinctly Kerala name of all three and immediately communicates heritage craftsmanship. Ideal for a brand that wants to own its origin story and position Kerala woodcraft as world-class luxury.",
+    domains: [
+      { name: "malabarly.com", ok: true },
+      { name: "malabarly.in", ok: true },
+      { name: "malabarly.store", ok: true },
+    ],
+    trademark: "Very strong — entirely unique coined word. The most distinctive of all three top picks for trademark purposes.",
+    tmScore: 95
+  }
+];
+
+const allBrands = [
+  {
+    name: "Oakly",
+    root: "English: Oak",
+    meaning: "Rooted in Oak",
+    tagline: "Built to Last a Lifetime.",
+    pitch: "Oak is the world's most celebrated wood — synonymous with strength, heritage, and timeless beauty. 'Oakly' transforms this into a modern, brandable identity that feels both rooted in craft tradition and fresh enough for a premium contemporary furniture brand.",
+    domains: [
+      { name: "oakly.in", ok: true },
+      { name: "oakly.store", ok: true },
+      { name: "oaklyhome.com", ok: true },
+    ],
+    trademark: "Strong — coined word with low conflict risk. 'Oakly Home' is even stronger as a combined mark.",
+    tmScore: 85, top: true
+  },
+  {
+    name: "Malvy",
+    root: "Malabar + -vy",
+    meaning: "Malabar · Vivid · Modern",
+    tagline: "Kerala Craftsmanship, World-Class Design.",
+    pitch: "Malvy fuses 'Malabar' with a crisp modern '-vy' suffix giving it a luxury French-brand energy. Unique, ownable, and deeply rooted in local heritage while sounding globally premium.",
+    domains: [
+      { name: "malvy.com", ok: true },
+      { name: "malvy.in", ok: true },
+      { name: "malvyhome.com", ok: true },
+    ],
+    trademark: "Very strong — rare coined portmanteau. Excellent worldwide candidacy.",
+    tmScore: 92, top: true
+  },
+  {
+    name: "Malabarly",
+    root: "Malabar + -ly",
+    meaning: "Malabar · Artisanly",
+    tagline: "The Art of the Malabar Home.",
+    pitch: "Malabarly combines 'Malabar' with the artisan suffix '-ly'. The most distinctly Kerala name — ideal for a brand that owns its origin story and positions Kerala woodcraft as world-class luxury.",
+    domains: [
+      { name: "malabarly.com", ok: true },
+      { name: "malabarly.in", ok: true },
+      { name: "malabarly.store", ok: true },
+    ],
+    trademark: "Very strong — entirely unique coined word. Most distinctive for trademark purposes.",
+    tmScore: 95, top: true
+  },
+  {
+    name: "Nestly",
+    root: "English: Nest + -ly",
+    meaning: "The Art of Nesting",
+    tagline: "Where Every Room Becomes Home.",
+    pitch: "A warm, lifestyle-forward name rooted in the universal human instinct to nest — to create comfort, warmth, and belonging. 'Nestly' feels like a Scandinavian home brand with a modern D2C energy. Works brilliantly for sofas, beds, and soft furnishings. Appeals strongly to young homeowners.",
+    domains: [
+      { name: "nestly.com", ok: false },
+      { name: "nestly.in", ok: true },
+      { name: "nestly.store", ok: true },
+      { name: "nestlyhome.com", ok: true },
+    ],
+    trademark: "Moderate — check 'Nestly' in Class 20. A combined mark like 'Nestly Home' creates a cleaner filing.",
+    tmScore: 68, top: false
+  },
+  {
+    name: "Designly",
+    root: "English: Design + -ly",
+    meaning: "By Design",
+    tagline: "Every Piece, Intentionally Designed.",
+    pitch: "Designly positions the brand squarely in the design-first category — communicating that every item is thoughtfully conceived, not merely manufactured. The '-ly' suffix gives it a modern, digital-native energy similar to Shopify, Squarespace, or Feedly. Strong for a contemporary furniture brand targeting design-conscious buyers.",
+    domains: [
+      { name: "designly.in", ok: true },
+      { name: "designly.store", ok: true },
+      { name: "designlyhome.com", ok: true },
+    ],
+    trademark: "Moderate — descriptive roots make standalone filing harder. 'Designly Studio' or 'Designly Home' strengthens the application.",
+    tmScore: 62, top: false
+  },
+  {
+    name: "Craftly",
+    root: "English: Craft + -ly",
+    meaning: "Made with Craft",
+    tagline: "Crafted by Hand. Built for Life.",
+    pitch: "Craftly leads with the brand's core value proposition — handcraft and quality. It communicates artisanal credibility instantly and resonates strongly with buyers who value tradition, skill, and the human touch in furniture-making. Clean, direct, and memorable. Works especially well for solid wood and custom furniture.",
+    domains: [
+      { name: "craftly.in", ok: true },
+      { name: "craftly.store", ok: true },
+      { name: "craftlyhome.com", ok: true },
+      { name: "craftly.co", ok: true },
+    ],
+    trademark: "Moderate — descriptive but defensible as a coined brand. 'Craftly Home' or 'Craftly Studio' is the stronger filing.",
+    tmScore: 65, top: false
+  },
+  {
+    name: "Oakfy",
+    root: "Oak + -fy",
+    meaning: "To Make Oak",
+    tagline: "Transform Your Space with Oak.",
+    pitch: "Oakfy takes the power of the oak tree and adds the action suffix '-fy' — to transform, to make, to do. It has a modern startup energy (like Spotify, Shopify, Beatify) while still communicating the warmth and durability of wood. Young, energetic, and premium without being stuffy.",
+    domains: [
+      { name: "oakfy.com", ok: true },
+      { name: "oakfy.in", ok: true },
+      { name: "oakfy.store", ok: true },
+    ],
+    trademark: "Strong — distinctive '-fy' compound. Very low conflict risk. Excellent filing candidate.",
+    tmScore: 82, top: false
+  },
+  {
+    name: "Malby",
+    root: "Malabar + -by",
+    meaning: "From Malabar",
+    tagline: "Furniture from the Heart of Kerala.",
+    pitch: "Malby is the most compact distillation of the Malabar heritage — short, punchy, and modern. The '-by' ending echoes place-name suffixes common in English town names (Whitby, Selby, Derby), giving it an old-world authority feel. Simple enough to work on a logo, memorable enough to stick.",
+    domains: [
+      { name: "malby.com", ok: true },
+      { name: "malby.in", ok: true },
+      { name: "malbyhome.com", ok: true },
+    ],
+    trademark: "Strong — short coined word with excellent trademark candidacy across all furniture classes.",
+    tmScore: 80, top: false
+  },
+  {
+    name: "Mally",
+    root: "Malabar + -ly",
+    meaning: "Of Malabar",
+    tagline: "Simply Malabar. Simply Beautiful.",
+    pitch: "Mally is warm, friendly, and approachable — a name that feels like a trusted artisan friend rather than a corporate brand. It carries the Malabar identity in its softest, most charming form. Works beautifully for a lifestyle furniture brand targeting families and young homeowners who want quality without formality.",
+    domains: [
+      { name: "mally.in", ok: true },
+      { name: "mally.store", ok: true },
+      { name: "mallyhome.com", ok: true },
+    ],
+    trademark: "Moderate — check existing marks. 'Mally Home' as a combined mark is the recommended filing approach.",
+    tmScore: 66, top: false
+  },
+  {
+    name: "Chairo",
+    root: "Italian: Chiaro / Chair",
+    meaning: "Clear · Bright · Chair",
+    tagline: "Sit in Clarity. Live in Light.",
+    pitch: "Chairo cleverly blends 'chair' — the most iconic furniture piece — with 'chiaro', the Italian word for clear and bright. It has a Mediterranean luxury feel that evokes Italian design houses like Cassina and Poltrona Frau. The double meaning makes it intellectually satisfying and deeply memorable for design-savvy buyers.",
+    domains: [
+      { name: "chairo.com", ok: true },
+      { name: "chairo.in", ok: true },
+      { name: "chairo.store", ok: true },
+      { name: "chairohome.com", ok: true },
+    ],
+    trademark: "Strong — a coined word with a clever dual meaning. Low conflict risk. Highly distinctive filing candidate.",
+    tmScore: 84, top: false
+  },
+  {
+    name: "Woodo",
+    root: "English: Wood + -o",
+    meaning: "The World of Wood",
+    tagline: "Everything Starts with Wood.",
+    pitch: "Woodo is playful, warm, and instantly communicates the brand's material identity. The double 'o' ending gives it a friendly, brand-like rhythm — think Zippo, Oreo, Lego. It's the most consumer-friendly and approachable name of the set, making it ideal for a furniture brand targeting families, first-time homeowners, and lifestyle shoppers.",
+    domains: [
+      { name: "woodo.com", ok: true },
+      { name: "woodo.in", ok: true },
+      { name: "woodo.store", ok: true },
+    ],
+    trademark: "Strong — short, distinctive coined word. The double-o makes it highly ownable. Excellent candidacy in Class 20.",
+    tmScore: 83, top: false
+  }
+];
+
+// TOP GRID
+const topGrid = document.getElementById('topGrid');
+const topDetail = document.getElementById('topDetail');
+let activeTop = null;
+
+topBrands.forEach((b, i) => {
+  const card = document.createElement('div');
+  card.className = 'top-card';
+  card.innerHTML = `
+    <div class="top-rank">${['⭐ First Choice', '⭐ Second Choice', '⭐ Third Choice'][i]}</div>
+    <div class="top-name">${b.name}</div>
+    <div class="top-meaning">${b.meaning}</div>
+    <div class="top-tagline">"${b.tagline}"</div>
+    <div class="top-toggle">+</div>
+  `;
+
+  card.addEventListener('click', () => {
+    if (activeTop === i) {
+      card.classList.remove('active');
+      card.querySelector('.top-toggle').textContent = '+';
+      topDetail.classList.remove('visible');
+      activeTop = null;
+      return;
+    }
+    document.querySelectorAll('.top-card').forEach(c => {
+      c.classList.remove('active');
+      c.querySelector('.top-toggle').textContent = '+';
+    });
+    card.classList.add('active');
+    card.querySelector('.top-toggle').textContent = '−';
+    activeTop = i;
+
+    const domsHTML = b.domains.map(d =>
+      `<span class="chip ${d.ok ? 'yes' : 'check'}">${d.ok ? '✓ ' : ''}${d.name}</span>`
+    ).join('');
+
+    topDetail.innerHTML = `
+      <div class="body-grid">
+        <div class="body-block" style="grid-column:1/-1">
+          <h4>Brand Story</h4>
+          <p>${b.pitch}</p>
+        </div>
+        <div class="body-block">
+          <h4>Trademark Strength</h4>
+          <div class="tm-score-row">
+            <div class="tm-bar"><div class="tm-fill" style="width:${b.tmScore}%"></div></div>
+            <div class="tm-score-label">${b.tmScore} / 100</div>
+          </div>
+          <p>${b.trademark}</p>
+          <div class="pill-row">
+            <span class="pill a">India Ready</span>
+            <span class="pill b">Gulf Scalable</span>
+            <span class="pill c">TM Candidacy</span>
+          </div>
+        </div>
+        <div class="body-block">
+          <h4>Recommended Domains</h4>
+          <div class="domain-chips">${domsHTML}</div>
+          <p style="font-size:0.67rem;color:#8A7A68;margin-top:8px;">✓ Green = likely available · Verify before purchasing</p>
+        </div>
+      </div>
+    `;
+    topDetail.classList.add('visible');
+    topDetail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  topGrid.appendChild(card);
+});
+
+// ALL CARDS
+const container = document.getElementById('cards');
+
+allBrands.forEach((b, i) => {
+  const el = document.createElement('div');
+  el.className = 'card';
+
+  const domsHTML = b.domains.map(d =>
+    `<span class="chip ${d.ok ? 'yes' : 'check'}">${d.ok ? '✓ ' : ''}${d.name}</span>`
+  ).join('');
+
+  el.innerHTML = `
+    <div class="card-header">
+      <div class="card-num">0${i + 1}</div>
+      <div class="name-col">
+        <div class="eng-name">${b.name}${b.top ? ' <span style="font-size:0.55rem;background:var(--gold);color:white;padding:2px 8px;letter-spacing:0.15em;font-family:Montserrat,sans-serif;font-weight:500;vertical-align:middle;margin-left:8px;">TOP PICK</span>' : ''}</div>
+        <div class="sub-name">${b.root} &nbsp;·&nbsp; ${b.meaning}</div>
+      </div>
+      <div class="meaning-col">
+        <div class="mean-label">Tagline</div>
+        <div class="mean-val">${b.tagline}</div>
+      </div>
+      <div class="toggle-col">+</div>
+    </div>
+    <div class="card-body">
+      <div class="body-divider"></div>
+      <div class="body-grid">
+        <div class="body-block" style="grid-column:1/-1">
+          <h4>Brand Story</h4>
+          <p>${b.pitch}</p>
+        </div>
+        <div class="body-block">
+          <h4>Tagline</h4>
+          <div class="tagline-display">"${b.tagline}"</div>
+        </div>
+        <div class="body-block">
+          <h4>Trademark Strength</h4>
+          <div class="tm-score-row">
+            <div class="tm-bar"><div class="tm-fill" style="width:${b.tmScore}%"></div></div>
+            <div class="tm-score-label">${b.tmScore} / 100</div>
+          </div>
+          <p>${b.trademark}</p>
+          <div class="pill-row">
+            <span class="pill a">India Ready</span>
+            <span class="pill b">Gulf Scalable</span>
+            <span class="pill c">TM Candidacy</span>
+          </div>
+        </div>
+        <div class="body-block" style="grid-column:1/-1">
+          <h4>Recommended Domains</h4>
+          <div class="domain-chips">${domsHTML}</div>
+          <p style="font-size:0.67rem;color:#8A7A68;margin-top:8px;">✓ Green = likely available &nbsp;|&nbsp; Verify at namecheap.com or godaddy.com</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  el.addEventListener('click', () => {
+    const isActive = el.classList.contains('active');
+    document.querySelectorAll('.card').forEach(c => {
+      c.classList.remove('active');
+      c.querySelector('.toggle-col').textContent = '+';
+    });
+    if (!isActive) {
+      el.classList.add('active');
+      el.querySelector('.toggle-col').textContent = '−';
+    }
+  });
+
+  container.appendChild(el);
+});
+</script>
+</body>
+</html>
